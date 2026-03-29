@@ -1,0 +1,75 @@
+"use client";
+
+import { motion } from "framer-motion";
+import {
+  BarChart3,
+  FileCode2,
+  FolderTree,
+  History,
+  FileText,
+  Trash2,
+  Terminal,
+  Search,
+} from "lucide-react";
+
+const features = [
+  { icon: FolderTree, title: "Project Analysis", description: "Analyze your project structure and dependencies in seconds" },
+  { icon: BarChart3, title: "Line Counter", description: "Count lines of code across multiple languages and directories" },
+  { icon: Terminal, title: "Command Aliases", description: "Save and manage custom command aliases for faster workflows" },
+  { icon: FileText, title: "File Generation", description: "Generate README, LICENSE, .gitignore, and snippet files instantly" },
+  { icon: History, title: "Shell History", description: "Search and re-execute commands from your shell history" },
+  { icon: Trash2, title: "Project Cleanup", description: "Remove build artifacts and cache directories with one command" },
+  { icon: Search, title: "TODO Finder", description: "Find TODO, FIXME, HACK, and BUG comments across your codebase" },
+  { icon: FileCode2, title: "Code Snippets", description: "Create starter snippet files in JavaScript, TypeScript, Python, or Java" },
+];
+
+const container = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.06 } },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 20 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" as const } },
+};
+
+export function Features() {
+  return (
+    <section className="py-20">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="text-center">
+          <h2 className="text-3xl font-bold text-text-primary">
+            Everything You Need
+          </h2>
+          <p className="mt-3 text-text-muted">
+            11 commands to supercharge your development workflow
+          </p>
+        </div>
+
+        <motion.div
+          variants={container}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-100px" }}
+          className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          {features.map((feature) => (
+            <motion.div
+              key={feature.title}
+              variants={item}
+              className="group rounded-xl border border-border bg-card p-6 transition-colors hover:border-accent/30"
+            >
+              <feature.icon className="h-8 w-8 text-accent" />
+              <h3 className="mt-4 font-semibold text-text-primary">
+                {feature.title}
+              </h3>
+              <p className="mt-2 text-sm text-text-muted">
+                {feature.description}
+              </p>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+}
