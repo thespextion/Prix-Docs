@@ -428,13 +428,17 @@ export function generateReadme(state: McpBuilderState): string {
 
   let md = `# ${name}\n\n${desc}\n\n`;
 
-  md += `## Quick Start (one-liner)\n\n`;
+  md += `## Install (one-liner)\n\n`;
   if (isTs) {
-    md += `\`\`\`bash\n# macOS / Linux\nnpm install && npm run build && node build/index.js\n\`\`\`\n\n`;
-    md += `\`\`\`powershell\n# Windows (PowerShell)\nnpm install; npm run build; node build/index.js\n\`\`\`\n\n`;
+    md += `\`\`\`bash\n# macOS / Linux\ncurl -fsSL https://raw.githubusercontent.com/YOUR_USER/${kebab}/main/install.sh | bash\n\`\`\`\n\n`;
+    md += `\`\`\`powershell\n# Windows (PowerShell)\npowershell -c "irm https://raw.githubusercontent.com/YOUR_USER/${kebab}/main/install.ps1 | iex"\n\`\`\`\n\n`;
+    md += `Or install locally:\n\n`;
+    md += `\`\`\`bash\nnpm install && npm run build && node build/index.js\n\`\`\`\n\n`;
   } else {
-    md += `\`\`\`bash\n# macOS / Linux\nuv venv && source .venv/bin/activate && uv add "mcp[cli]" && python server.py\n\`\`\`\n\n`;
-    md += `\`\`\`powershell\n# Windows (PowerShell)\nuv venv; .venv\\Scripts\\activate; uv add "mcp[cli]"; python server.py\n\`\`\`\n\n`;
+    md += `\`\`\`bash\n# macOS / Linux\ncurl -fsSL https://raw.githubusercontent.com/YOUR_USER/${kebab}/main/install.sh | bash\n\`\`\`\n\n`;
+    md += `\`\`\`powershell\n# Windows (PowerShell)\npowershell -c "irm https://raw.githubusercontent.com/YOUR_USER/${kebab}/main/install.ps1 | iex"\n\`\`\`\n\n`;
+    md += `Or install locally:\n\n`;
+    md += `\`\`\`bash\nuv venv && source .venv/bin/activate && uv add "mcp[cli]" && python server.py\n\`\`\`\n\n`;
   }
 
   md += `## Setup\n\n`;
