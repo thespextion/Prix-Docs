@@ -1,3 +1,16 @@
+# 2026-04-01 16:00 — Rebrand home page for equal CLI + MCP coverage
+
+## Changes
+- `src/components/home/Hero.tsx` — Rebranded headline to "Developer Tools, Simplified", updated description to cover both CLI and MCP, replaced single CTA row with two equal side-by-side cards (Prix CLI with docs link + copy install, MCP Builder with open builder link)
+- `src/components/home/Features.tsx` — Split into two labeled sections: "11 Commands for Your Workflow" (8 CLI feature cards) and "Build MCP Servers Visually" (4 MCP feature cards with accent gradient borders)
+- `src/app/page.tsx` — Removed standalone McpBuilderCta import since MCP is now integrated into Features
+- `src/lib/mcp-codegen.ts` — Added "Quick Start (one-liner)" section to generated README with commands for macOS/Linux and Windows PowerShell
+
+## New Files
+- `src/components/home/McpBuilderCta.tsx` — Standalone MCP CTA section (created then superseded by Features integration, kept as reusable component)
+
+---
+
 # 2026-04-01 14:30 — MCP Server Builder page
 
 ## Changes
