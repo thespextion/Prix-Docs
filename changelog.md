@@ -1,3 +1,29 @@
+# 2026-04-01 14:30 — MCP Server Builder page
+
+## Changes
+- `package.json` — Added `jszip` dependency for client-side zip generation
+- `src/types/index.ts` — Re-exported MCP builder types
+- `src/components/layout/Navbar.tsx` — Added "MCP Builder" link to navigation
+- `src/components/layout/Footer.tsx` — Added "MCP Builder" to footer pages list
+
+## New Files
+- `src/types/mcp.ts` — TypeScript types for MCP builder state (tools, parameters, resources, config)
+- `src/lib/mcp-codegen.ts` — Production-quality code generator producing valid TypeScript (McpServer + Zod) and Python (FastMCP) MCP servers with proper string escaping and identifier sanitization
+- `src/lib/mcp-templates.ts` — 3 starter templates (Weather API, Database Query, File Search)
+- `src/lib/mcp-zip.ts` — Client-side zip download utility using JSZip (dynamically imported)
+- `src/lib/mcp-builder-reducer.ts` — useReducer state management for builder (tools, params, resources CRUD)
+- `src/components/mcp-builder/TemplateSelector.tsx` — Template card row with Framer Motion animations
+- `src/components/mcp-builder/ServerConfigForm.tsx` — Server name, description, language, transport config
+- `src/components/mcp-builder/ToolEditor.tsx` — Tool editor with parameter rows (name, type, required, description)
+- `src/components/mcp-builder/ToolsSection.tsx` — Tools list with AnimatePresence add/remove
+- `src/components/mcp-builder/ResourcesSection.tsx` — Resources list with URI template input
+- `src/components/mcp-builder/CodePreview.tsx` — Tabbed live code preview (index.ts, package.json, tsconfig.json, README.md, .mcp.json)
+- `src/components/mcp-builder/ExportActions.tsx` — Download ZIP and Reset buttons
+- `src/components/mcp-builder/McpBuilderPage.tsx` — Page orchestrator with useReducer + useDeferredValue for responsive preview
+- `src/app/mcp-builder/page.tsx` — Route page with metadata
+
+---
+
 # 2026-03-29 21:15 — Hero typing effect, bun install tab, realistic terminal showcase
 
 ## Changes

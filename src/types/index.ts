@@ -36,3 +36,11 @@ export interface GitHubRelease {
   name: string;
   published_at: string;
 }
+
+export type {
+  McpToolParameter,
+  McpTool,
+  McpResource,
+  McpServerConfig,
+  McpBuilderState,
+} from "./mcp";

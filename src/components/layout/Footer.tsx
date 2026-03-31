@@ -30,6 +30,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/mcp-builder" className="text-sm text-text-muted hover:text-accent transition-colors">
+                  MCP Builder
+                </Link>
+              </li>
+              <li>
                 <Link href="/support" className="text-sm text-text-muted hover:text-accent transition-colors">
                   Support
                 </Link>

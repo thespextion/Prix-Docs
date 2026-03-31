@@ -16,6 +16,7 @@ function GitHubIcon({ className }: { className?: string }) {
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/docs", label: "Docs" },
+  { href: "/mcp-builder", label: "MCP Builder" },
   { href: "/support", label: "Support" },
 ];
 
